@@ -1,6 +1,6 @@
 # MVP — Experiência Prática
 
-Base inicial do MVP para cadastro de pessoas e registro de presença, desenvolvido com Angular e TypeScript. Esta primeira etapa entrega apenas o esqueleto visual responsivo; ainda não há login, banco de dados nem gravação de informações.
+MVP incremental para cadastro de pessoas e registro de presença, desenvolvido com Angular e TypeScript. Esta etapa inclui o formulário de cadastro e validações do RF01. Os registros ficam somente em memória durante a sessão: ainda não há login, banco de dados nem gravação permanente. Use exclusivamente dados fictícios.
 
 ## Requisitos
 
@@ -20,25 +20,24 @@ Abra o endereço local indicado pelo Angular CLI. Para validar o build de produ�
 npm run build
 ```
 
-## Primeira etapa para commit
+## Etapas e commits
 
-Revise a tela inicial e os arquivos de configuração. Se esta etapa representa o que foi implementado, registre-a com:
+Se a estrutura inicial já foi registrada, esta segunda etapa pode ser revisada e registrada separadamente:
 
 ```bash
-git add .
-git commit -m "chore: inicia estrutura Angular do MVP de presenças"
+git add src/app README.md
+git commit -m "feat: adiciona cadastro de pessoa com validação de campos"
 ```
 
-Faça o commit apenas depois de instalar dependências e confirmar que a aplicação inicia no seu computador. Não publique credenciais nem arquivos `.env`.
+Antes do commit, execute `npm install`, `npm start` e teste: nome vazio ou só com espaços, data vazia, data futura, cadastro válido e cancelamento. O botão confirma a validação e mantém o cadastro apenas em memória até recarregar a página; a integração com Firestore ainda não existe. Não publique credenciais nem dados reais.
 
 ## Próximas etapas sugeridas — um commit por etapa concluída
 
-1. `feat: adiciona formulário de cadastro de pessoa com validações` — RF01.
-2. `feat: lista pessoas ativas e seleciona atividade para chamada` — RF02.
-3. `feat: registra presença e ausência por atividade e data` — RF03.
-4. `feat: consulta histórico individual de presença` — RF04.
-5. `feat: adiciona autenticação e regras de acesso do Firestore` — RNF01/RNF02.
-6. `test: cobre validações e regras principais do MVP` — testes automatizados.
-7. `ci: executa build e testes em pull requests` — GitHub Actions.
+1. `feat: lista pessoas ativas e seleciona atividade para chamada` — RF02.
+2. `feat: registra presença e ausência por atividade e data` — RF03.
+3. `feat: consulta histórico individual de presença` — RF04.
+4. `feat: adiciona autenticação e regras de acesso do Firestore` — RNF01/RNF02.
+5. `test: cobre validações e regras principais do MVP` — testes automatizados.
+6. `ci: executa build e testes em pull requests` — GitHub Actions.
 
-As etapas são sugestões de histórico: commite cada mensagem somente quando a alteração descrita estiver realmente implementada e validada. Vamos avançar uma etapa por vez, com código, teste e instrução de commit.
+

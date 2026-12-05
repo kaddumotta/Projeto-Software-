@@ -1,0 +1,51 @@
+<main class="page-shell form-shell">
+  <header class="topbar">
+    <a class="brand" href="#inicio" (click)="$event.preventDefault(); cancelar()" aria-label="Voltar ao início — Experiência Prática">
+      <span class="brand-mark" aria-hidden="true">EP</span>
+      <span>Experiência Prática</span>
+    </a>
+    <span class="environment-label">Protótipo acadêmico</span>
+  </header>
+
+  <section class="form-heading" aria-labelledby="form-title">
+    <p class="eyebrow">CADASTRO · DADOS FICTÍCIOS NESTA ETAPA</p>
+    <h1 id="form-title">Cadastrar pessoa</h1>
+    <p class="intro">Informe os dados básicos necessários para identificar a pessoa no registro das atividades.</p>
+  </section>
+
+  <div class="notice" role="note">
+    <span class="notice-icon" aria-hidden="true">i</span>
+    <p><strong>Etapa de desenvolvimento:</strong> os dados ficam apenas na memória desta sessão e serão apagados ao atualizar a página. Use somente dados fictícios; a integração com banco de dados será implementada depois.</p>
+  </div>
+
+  <form class="person-form" [formGroup]="formulario" (ngSubmit)="salvar()" novalidate>
+    <div class="field">
+      <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+      <p class="field-help" id="nome-help">Digite um nome fictício, com até 100 caracteres.</p>
+      <input id="nome" name="nome" type="text" formControlName="nome" autocomplete="off" maxlength="100"
+        aria-describedby="nome-help nome-error" [attr.aria-invalid]="nome.invalid && nome.touched" />
+      <p class="field-error" id="nome-error" *ngIf="nome.touched && nome.errors?.['required']">Informe o nome.</p>
+      <p class="field-error" id="nome-error" *ngIf="nome.touched && nome.errors?.['somenteEspacos']">O nome não pode conter somente espaços.</p>
+      <p class="field-error" id="nome-error" *ngIf="nome.touched && nome.errors?.['maxlength']">Use no máximo 100 caracteres.</p>
+    </div>
+
+    <div class="field">
+      <label for="dataNascimento">Data de nascimento <span aria-hidden="true">*</span></label>
+      <p class="field-help" id="data-help">Obrigatória e não pode ser posterior a hoje.</p>
+      <input id="dataNascimento" name="dataNascimento" type="date" formControlName="dataNascimento" [max]="hoje"
+        aria-describedby="data-help data-error" [attr.aria-invalid]="dataNascimento.invalid && dataNascimento.touched" />
+      <p class="field-error" id="data-error" *ngIf="dataNascimento.touched && dataNascimento.errors?.['required']">Informe a data de nascimento.</p>
+      <p class="field-error" id="data-error" *ngIf="dataNascimento.touched && dataNascimento.errors?.['dataFutura']">A data não pode ser posterior a hoje.</p>
+    </div>
+
+    <p class="form-error" role="alert" *ngIf="mensagemErro">{{ mensagemErro }}</p>
+    <p class="form-success" role="status" aria-live="polite" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</p>
+
+    <div class="form-actions">
+      <button class="button button-secondary" type="button" (click)="cancelar()">Cancelar</button>
+      <button class="button button-primary" type="submit">Validar cadastro</button>
+    </div>
+  </form>
+
+  <footer class="page-footer">Campos obrigatórios identificados com asterisco · Navegação por teclado disponível.</footer>
+</main>

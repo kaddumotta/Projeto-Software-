@@ -1,4 +1,6 @@
-<main class="page-shell">
+<ep-cadastro-pessoa *ngIf="telaAtual === 'cadastro'" (voltar)="voltarInicio()"></ep-cadastro-pessoa>
+
+<main class="page-shell" *ngIf="telaAtual === 'inicio'">
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="Início — Experiência Prática">
       <span class="brand-mark" aria-hidden="true">EP</span>
@@ -15,26 +17,26 @@
 
   <section class="notice" aria-label="Estado do projeto">
     <span class="notice-icon" aria-hidden="true">i</span>
-    <p><strong>Etapa inicial:</strong> esta versão apresenta a estrutura visual. Os dados ainda não são salvos e as próximas etapas irão habilitar cada função.</p>
+    <p><strong>Cadastro disponível:</strong> o formulário valida nome e data de nascimento. Nesta etapa, os registros ficam somente durante a sessão; chamada e histórico serão adicionados depois.</p>
   </section>
 
-  <section class="menu-grid" aria-label="Funcionalidades planejadas">
-    <article class="menu-card">
+  <section class="menu-grid" aria-label="Funcionalidades">
+    <button class="menu-card menu-action" type="button" (click)="abrirCadastro()" aria-label="Abrir cadastro de pessoa">
       <span class="card-icon" aria-hidden="true">＋</span>
-      <div><h2>Cadastrar pessoa</h2><p>Adicionar uma pessoa atendida ao cadastro.</p></div>
-      <span class="status">Em preparação</span>
-    </article>
+      <span class="card-copy"><strong>Cadastrar pessoa</strong><span>Adicionar uma pessoa atendida ao cadastro.</span></span>
+      <span class="status">Disponível</span>
+    </button>
     <article class="menu-card">
       <span class="card-icon" aria-hidden="true">✓</span>
-      <div><h2>Iniciar chamada</h2><p>Registrar presença ou ausência em uma atividade.</p></div>
-      <span class="status">Em preparação</span>
+      <span class="card-copy"><strong>Iniciar chamada</strong><span>Registrar presença ou ausência em uma atividade.</span></span>
+      <span class="status">Próxima etapa</span>
     </article>
     <article class="menu-card">
       <span class="card-icon" aria-hidden="true">≡</span>
-      <div><h2>Consultar histórico</h2><p>Localizar os registros de participação.</p></div>
-      <span class="status">Em preparação</span>
+      <span class="card-copy"><strong>Consultar histórico</strong><span>Localizar os registros de participação.</span></span>
+      <span class="status">Próxima etapa</span>
     </article>
   </section>
 
-  <footer class="page-footer">Dados fictícios durante o desenvolvimento · Nenhuma informação é enviada nesta versão.</footer>
+  <footer class="page-footer">Use exclusivamente dados fictícios nesta versão · Nenhuma informação é enviada a um servidor.</footer>
 </main>
