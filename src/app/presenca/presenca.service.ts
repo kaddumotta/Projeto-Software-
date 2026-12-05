@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
 import { Firestore, collection, doc, getDocs, query, where, writeBatch, serverTimestamp } from '@angular/fire/firestore';
 import { Atividade, StatusPresenca } from './presenca.model';
+import { idDocumentoPresenca, statusValido } from '../core/domain-rules';
 
 @Injectable({ providedIn: 'root' })
 export class PresencaService {
@@ -16,8 +17,8 @@ export class PresencaService {
     if (itens.length > 450) throw new Error('CALL_TOO_LARGE');
     const batch = writeBatch(this.db);
     for (const item of itens) {
-      if (!item.pessoaId || !['presente','ausente'].includes(item.status)) throw new Error('INVALID_ENTRY');
-      const id = `${item.pessoaId}_${atividadeId}_${data}`;
+      if (!item.pessoaId || !statusValido(item.status)) throw new Error('INVALID_ENTRY');
+      const id = idDocumentoPresenca(item.pessoaId, atividadeId, data);
       batch.set(doc(this.db, 'presencas', id), {pessoaId:item.pessoaId, atividadeId, atividadeNome, data, status:item.status, criadoPor:uid, atualizadoEm:serverTimestamp()});
     }
     await batch.commit();
