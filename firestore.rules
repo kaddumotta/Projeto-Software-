@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function validPessoa(d) {
+      return d.keys().hasAll(['nome', 'dataNascimento', 'ativo', 'criadaEm'])
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 100
+        && d.dataNascimento is string && d.dataNascimento.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.ativo is bool;
+    }
+    match /pessoas/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validPessoa(request.resource.data);
+      allow update: if signedIn() && validPessoa(request.resource.data);
+      allow delete: if false;
+    }
+    match /atividades/{id} {
+      allow read: if signedIn();
+      // Atividades são cadastradas pelo administrador no Console Firebase nesta versão.
+      allow write: if false;
+    }
+    function pessoaAtiva(id) {
+      return exists(/databases/$(database)/documents/pessoas/$(id))
+        && get(/databases/$(database)/documents/pessoas/$(id)).data.ativo == true;
+    }
+    function atividadeAtiva(id) {
+      return exists(/databases/$(database)/documents/atividades/$(id))
+        && get(/databases/$(database)/documents/atividades/$(id)).data.ativo == true;
+    }
+    match /presencas/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasAll(['pessoaId','atividadeId','data','status','criadoPor','atualizadoEm'])
+        && request.resource.data.pessoaId is string
+        && request.resource.data.atividadeId is string
+        && request.resource.data.data.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.status in ['presente','ausente']
+        && request.resource.data.criadoPor == request.auth.uid
+        && pessoaAtiva(request.resource.data.pessoaId)
+        && atividadeAtiva(request.resource.data.atividadeId);
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

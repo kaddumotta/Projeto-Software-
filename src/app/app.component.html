@@ -1,42 +1,17 @@
-<ep-cadastro-pessoa *ngIf="telaAtual === 'cadastro'" (voltar)="voltarInicio()"></ep-cadastro-pessoa>
-
-<main class="page-shell" *ngIf="telaAtual === 'inicio'">
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Início — Experiência Prática">
-      <span class="brand-mark" aria-hidden="true">EP</span>
-      <span>Experiência Prática</span>
-    </a>
-    <span class="environment-label">Protótipo acadêmico</span>
-  </header>
-
-  <section class="welcome" id="inicio" aria-labelledby="page-title">
-    <p class="eyebrow">ASSOCIAÇÃO · REGISTRO DE ATIVIDADES</p>
-    <h1 id="page-title">Acompanhamento de participantes</h1>
-    <p class="intro">Uma base simples para organizar cadastros e chamadas de presença.</p>
-  </section>
-
-  <section class="notice" aria-label="Estado do projeto">
-    <span class="notice-icon" aria-hidden="true">i</span>
-    <p><strong>Cadastro disponível:</strong> o formulário valida nome e data de nascimento. Nesta etapa, os registros ficam somente durante a sessão; chamada e histórico serão adicionados depois.</p>
-  </section>
-
-  <section class="menu-grid" aria-label="Funcionalidades">
-    <button class="menu-card menu-action" type="button" (click)="abrirCadastro()" aria-label="Abrir cadastro de pessoa">
-      <span class="card-icon" aria-hidden="true">＋</span>
-      <span class="card-copy"><strong>Cadastrar pessoa</strong><span>Adicionar uma pessoa atendida ao cadastro.</span></span>
-      <span class="status">Disponível</span>
-    </button>
-    <article class="menu-card">
-      <span class="card-icon" aria-hidden="true">✓</span>
-      <span class="card-copy"><strong>Iniciar chamada</strong><span>Registrar presença ou ausência em uma atividade.</span></span>
-      <span class="status">Próxima etapa</span>
-    </article>
-    <article class="menu-card">
-      <span class="card-icon" aria-hidden="true">≡</span>
-      <span class="card-copy"><strong>Consultar histórico</strong><span>Localizar os registros de participação.</span></span>
-      <span class="status">Próxima etapa</span>
-    </article>
-  </section>
-
-  <footer class="page-footer">Use exclusivamente dados fictícios nesta versão · Nenhuma informação é enviada a um servidor.</footer>
-</main>
+<ep-login *ngIf="!(usuario$ | async); else autenticado"></ep-login>
+<ng-template #autenticado><ng-container *ngIf="usuario$ | async as usuario">
+  <ep-cadastro-pessoa *ngIf="telaAtual === 'cadastro'" (voltar)="voltarInicio()"></ep-cadastro-pessoa>
+  <main class="page-shell" *ngIf="telaAtual === 'inicio'">
+    <header class="topbar"><a class="brand" href="#inicio" aria-label="Início — Experiência Prática"><span class="brand-mark" aria-hidden="true">EP</span><span>Experiência Prática</span></a>
+      <div class="user-actions"><span class="environment-label">{{ usuario.email }}</span><button class="signout" type="button" (click)="sair()">Sair</button></div>
+    </header>
+    <section class="welcome" id="inicio" aria-labelledby="page-title"><p class="eyebrow">ASSOCIAÇÃO · REGISTRO DE ATIVIDADES</p><h1 id="page-title">Acompanhamento de participantes</h1><p class="intro">Uma base simples para organizar cadastros e chamadas de presença.</p></section>
+    <section class="notice" aria-label="Estado do projeto"><span class="notice-icon" aria-hidden="true">i</span><p><strong>Firebase conectado:</strong> o acesso exige autenticação e o cadastro é persistido no Firestore. Use exclusivamente dados fictícios na validação.</p></section>
+    <section class="menu-grid" aria-label="Funcionalidades">
+      <button class="menu-card menu-action" type="button" (click)="abrirCadastro()"><span class="card-icon" aria-hidden="true">＋</span><span class="card-copy"><strong>Cadastrar pessoa</strong><span>Adicionar uma pessoa atendida ao cadastro.</span></span><span class="status">Disponível</span></button>
+      <article class="menu-card"><span class="card-icon" aria-hidden="true">✓</span><span class="card-copy"><strong>Iniciar chamada</strong><span>Registrar presença ou ausência em uma atividade.</span></span><span class="status">Próxima etapa</span></article>
+      <article class="menu-card"><span class="card-icon" aria-hidden="true">≡</span><span class="card-copy"><strong>Consultar histórico</strong><span>Localizar os registros de participação.</span></span><span class="status">Próxima etapa</span></article>
+    </section>
+    <footer class="page-footer">Acesso restrito a contas autorizadas · Cadastro de usuários feito pelo administrador no Firebase.</footer>
+  </main>
+</ng-container></ng-template>
