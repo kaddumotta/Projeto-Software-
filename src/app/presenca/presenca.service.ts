@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
 import { Firestore, collection, doc, getDocs, query, where, writeBatch, serverTimestamp } from '@angular/fire/firestore';
-import { Atividade, StatusPresenca } from './presenca.model';
+import { Atividade, Presenca, StatusPresenca } from './presenca.model';
 import { idDocumentoPresenca, statusValido } from '../core/domain-rules';
 
 @Injectable({ providedIn: 'root' })
@@ -23,4 +23,12 @@ export class PresencaService {
     }
     await batch.commit();
   }
+  async listarPorPessoa(pessoaId: string): Promise<Presenca[]> {
+  const snap = await getDocs(
+    query(collection(this.db, 'presencas'), where('pessoaId', '==', pessoaId))
+  );
+  return snap.docs
+    .map(d => ({ id: d.id, ...d.data() } as Presenca))
+    .sort((a, b) => (b.data ?? '').localeCompare(a.data ?? ''));
+}
 }
