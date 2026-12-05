@@ -1,0 +1,12 @@
+/dist
+/node_modules
+/.angular
+/.firebase
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+src/environments/environment.ts
+src/environments/environment.*.ts
