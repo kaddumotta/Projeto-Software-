@@ -30,9 +30,10 @@ service cloud.firestore {
     match /presencas/{id} {
       allow read: if signedIn();
       allow create, update: if signedIn()
-        && request.resource.data.keys().hasAll(['pessoaId','atividadeId','data','status','criadoPor','atualizadoEm'])
+        && request.resource.data.keys().hasAll(['pessoaId','atividadeId','atividadeNome','data','status','criadoPor','atualizadoEm'])
         && request.resource.data.pessoaId is string
         && request.resource.data.atividadeId is string
+        && request.resource.data.atividadeNome is string
         && request.resource.data.data.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && request.resource.data.status in ['presente','ausente']
         && request.resource.data.criadoPor == request.auth.uid
